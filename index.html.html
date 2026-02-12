@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Worldly: JustOne - Learn from History's Greatest Minds</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Animated background stars */
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background-image: 
+                radial-gradient(2px 2px at 20% 30%, white, transparent),
+                radial-gradient(2px 2px at 60% 70%, white, transparent),
+                radial-gradient(1px 1px at 50% 50%, white, transparent),
+                radial-gradient(1px 1px at 80% 10%, white, transparent),
+                radial-gradient(2px 2px at 90% 60%, white, transparent);
+            background-size: 200px 200px;
+            animation: twinkle 20s linear infinite;
+            opacity: 0.3;
+        }
+
+        @keyframes twinkle {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-50%, -50%); }
+        }
+
+        .hero-content {
+            max-width: 800px;
+            z-index: 1;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .hero .subheadline {
+            font-size: 1.3rem;
+            color: rgba(255,255,255,0.95);
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        .hero .tagline {
+            font-size: 0.95rem;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        /* Names floating */
+        .names-container {
+            margin: 2rem 0;
+            padding: 1.5rem;
+            min-height: 120px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .name-tag {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            color: white;
+            font-size: 0.9rem;
+            border: 1px solid rgba(255,255,255,0.2);
+            animation: fadeInUp 0.6s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .name-tag:nth-child(1) { animation-delay: 0.1s; }
+        .name-tag:nth-child(2) { animation-delay: 0.2s; }
+        .name-tag:nth-child(3) { animation-delay: 0.3s; }
+        .name-tag:nth-child(4) { animation-delay: 0.4s; }
+        .name-tag:nth-child(5) { animation-delay: 0.5s; }
+        .name-tag:nth-child(6) { animation-delay: 0.6s; }
+        .name-tag:nth-child(7) { animation-delay: 0.7s; }
+        .name-tag:nth-child(8) { animation-delay: 0.8s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Email Form */
+        .email-form {
+            margin-top: 2rem;
+            display: flex;
+            gap: 1rem;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .email-form input {
+            flex: 1;
+            min-width: 250px;
+            padding: 1rem 1.5rem;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50px;
+            background: rgba(255,255,255,0.95);
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .email-form input:focus {
+            outline: none;
+            border-color: white;
+            background: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .email-form button {
+            padding: 1rem 2.5rem;
+            background: #2C5F2D;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(44,95,45,0.3);
+        }
+
+        .email-form button:hover {
+            background: #234a24;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(44,95,45,0.4);
+        }
+
+        .early-access-note {
+            margin-top: 1rem;
+            color: rgba(255,255,255,0.9);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 5rem 2rem;
+            background: #f8f9fa;
+        }
+
+        .features-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .features h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #2C5F2D;
+            margin-bottom: 3rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+
+        .feature {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature h3 {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        .feature p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .feature ul {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .feature li {
+            color: #666;
+            padding: 0.5rem 0;
+        }
+
+        /* How It Works Section */
+        .how-it-works {
+            padding: 5rem 2rem;
+            background: white;
+        }
+
+        .how-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .how-it-works h2 {
+            font-size: 2.5rem;
+            color: #2C5F2D;
+            margin-bottom: 3rem;
+        }
+
+        .steps {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .step {
+            flex: 1;
+            min-width: 250px;
+            padding: 2rem;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 1.5rem;
+        }
+
+        .step h3 {
+            font-size: 1.3rem;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        .step p {
+            color: #666;
+        }
+
+        /* Screenshots Placeholder */
+        .screenshots {
+            padding: 5rem 2rem;
+            background: #f8f9fa;
+        }
+
+        .screenshots-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .screenshots h2 {
+            font-size: 2.5rem;
+            color: #2C5F2D;
+            margin-bottom: 3rem;
+        }
+
+        .screenshot-grid {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .screenshot-placeholder {
+            width: 250px;
+            height: 500px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.9rem;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        /* CTA Section */
+        .cta {
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 3rem 2rem;
+            background: #2C5F2D;
+            color: white;
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer p {
+            color: rgba(255,255,255,0.6);
+            font-size: 0.9rem;
+        }
+
+        /* App Store Badge */
+        .app-store-badge {
+            display: inline-block;
+            margin-top: 1.5rem;
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .app-store-badge img {
+            height: 50px;
+        }
+
+        .coming-soon-badge {
+            background: rgba(255,255,255,0.2);
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            display: inline-block;
+            margin-top: 1rem;
+            color: white;
+            font-weight: 600;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .subheadline {
+                font-size: 1.1rem;
+            }
+
+            .email-form {
+                flex-direction: column;
+            }
+
+            .email-form input,
+            .email-form button {
+                width: 100%;
+            }
+
+            .features h2,
+            .how-it-works h2,
+            .screenshots h2,
+            .cta h2 {
+                font-size: 2rem;
+            }
+
+            .screenshot-placeholder {
+                width: 200px;
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <p class="tagline">Transform Your Life</p>
+            <h1>Meet History's Greatest.<br>One Act at a Time.</h1>
+            <p class="subheadline">Learn from MLK, Gandhi, Jane Goodall, and 100+ more. Transform your life through daily acts of kindness.</p>
+            
+            <!-- Floating Names -->
+            <div class="names-container">
+                <span class="name-tag">Martin Luther King Jr.</span>
+                <span class="name-tag">Mahatma Gandhi</span>
+                <span class="name-tag">Jane Goodall</span>
+                <span class="name-tag">Rosa Parks</span>
+                <span class="name-tag">Nelson Mandela</span>
+                <span class="name-tag">Malala Yousafzai</span>
+                <span class="name-tag">Mother Teresa</span>
+                <span class="name-tag">+ 93 more</span>
+            </div>
+
+            <!-- Email Signup -->
+            <form class="email-form" onsubmit="return handleSubmit(event)">
+                <input type="email" placeholder="Enter your email" required id="emailInput">
+                <button type="submit">Join Waitlist</button>
+            </form>
+            <p class="early-access-note">🎁 First 100 signups get 50% off lifetime premium</p>
+            
+            <div class="coming-soon-badge">Coming Soon to iOS • February 2026</div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="features-container">
+            <h2>Why Worldly?</h2>
+            <div class="features-grid">
+                <div class="feature">
+                    <div class="feature-icon">🌟</div>
+                    <h3>Learn from Legends</h3>
+                    <ul>
+                        <li>100+ historical figures</li>
+                        <li>New person every day</li>
+                        <li>Authentic biographies</li>
+                        <li>Audio narration</li>
+                    </ul>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">💪</div>
+                    <h3>Build Better Habits</h3>
+                    <ul>
+                        <li>Simple daily acts</li>
+                        <li>Track your growth</li>
+                        <li>Watch your world evolve</li>
+                        <li>7 beautiful stages</li>
+                    </ul>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">🏆</div>
+                    <h3>Earn Achievements</h3>
+                    <ul>
+                        <li>Virtue challenges</li>
+                        <li>Beautiful badges</li>
+                        <li>Personal journal</li>
+                        <li>Progress analytics</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+        <div class="how-container">
+            <h2>How It Works</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Meet Today's Figure</h3>
+                    <p>Open the app and discover who you're learning from today. From MLK to Gandhi to Jane Goodall.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Complete Your Act</h3>
+                    <p>Read their story and complete one small act of kindness inspired by their wisdom.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Watch Your World Grow</h3>
+                    <p>Track your progress as your world evolves from Seedling to Full Bloom over 365 acts.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Screenshots -->
+    <section class="screenshots">
+        <div class="screenshots-container">
+            <h2>See It In Action</h2>
+            <div class="screenshot-grid">
+                <div class="screenshot-placeholder">
+                    <p>Names Swirl<br><br>Meet historical figures in a beautiful starry interface</p>
+                </div>
+                <div class="screenshot-placeholder">
+                    <p>Daily Cards<br><br>Learn from MLK, Gandhi, and 100+ more inspiring figures</p>
+                </div>
+                <div class="screenshot-placeholder">
+                    <p>World Growth<br><br>Watch your world transform from Seedling to Full Bloom</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="cta">
+        <h2>Ready to Transform Your Life?</h2>
+        <p>Join the waitlist and be first to experience Worldly when we launch.</p>
+        <form class="email-form" onsubmit="return handleSubmit(event)">
+            <input type="email" placeholder="Enter your email" required>
+            <button type="submit">Join Waitlist</button>
+        </form>
+        <p style="margin-top: 2rem; font-size: 0.9rem;">We'll notify you when the app launches + send you exclusive early access.</p>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-links">
+            <a href="https://www.just-one-app.com/privacy-policy">Privacy Policy</a>
+            <a href="https://www.just-one-app.com/terms-of-service">Terms of Service</a>
+            <a href="mailto:support@justone.app">Contact</a>
+        </div>
+        <p>&copy; 2026 JustOne. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function handleSubmit(event) {
+            event.preventDefault();
+            const email = event.target.querySelector('input[type="email"]').value;
+            
+            // Replace this with your actual email collection service
+            // For now, just show an alert
+            alert('Thanks for joining! We\'ll email you at ' + email + ' when we launch! 🎉');
+            
+            // In production, you'd send this to ConvertKit, Mailchimp, etc.
+            // Example: 
+            // fetch('YOUR_CONVERTKIT_API_ENDPOINT', {
+            //     method: 'POST',
+            //     body: JSON.stringify({ email: email })
+            // });
+            
+            event.target.reset();
+            return false;
+        }
+    </script>
+</body>
+</html>
